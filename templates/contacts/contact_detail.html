@@ -1,0 +1,14 @@
+{% extends 'contacts/base.html' %}
+{% block content %}
+    <h2>{{ contact.last_name }} {{ contact.first_name }} {{ contact.middle_name|default:"" }}</h2>
+    
+    {% if contact.photo %}
+        <img src="{{ contact.photo.url }}" alt="Фото">
+    {% endif %}
+    
+    <p><strong>Телефон:</strong> {{ contact.phone }}</p>
+    <p><strong>Email:</strong> {{ contact.email }}</p>
+    {% if contact.birth_date %}
+        <p><strong>ДР:</strong> {{ contact.birth_date }}</p>
+    {% endif %}
+{% endblock %}

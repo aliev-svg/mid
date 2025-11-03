@@ -1,0 +1,25 @@
+{% extends 'contacts/base.html' %}
+
+{% block content %}
+    <h2>Все контакты</h2>
+
+    {% if contacts %}
+        <ul style="list-style: none; padding: 0;">
+        {% for contact in contacts %}
+            <li style="margin: 15px 0; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #3498db;">
+                <a href="{% url 'contact_detail' contact.pk %}" style="font-size: 18px; font-weight: bold; color: #2c3e50;">
+                    {{ contact.last_name }} {{ contact.first_name }}
+                    {% if contact.middle_name %} {{ contact.middle_name }}{% endif %}
+                </a>
+                <br>
+                <small style="color: #7f8c8d;">
+                    {{ contact.phone }} | {{ contact.email }}
+                </small>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p style="color: #95a5a6; font-style: italic;">Пока нет ни одного контакта.</p>
+        <a href="{% url 'contact_create' %}" style="background: #27ae60; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold;">Добавить первый контакт</a>
+    {% endif %}
+{% endblock %}
